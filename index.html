@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACCOUNT QUEST</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#fff;
+ background:linear-gradient(145deg,#10152e,#20234c,#10152e);
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#101326;
+ border-bottom:1px solid #42466d;
+}
+.logo{font-size:23px;font-weight:900;color:#ffd45c}
+.score{
+ background:#292e52;padding:10px 15px;
+ border-radius:20px;color:#ffe27a;font-weight:bold
+}
+.hero{
+ text-align:center;padding:55px 20px 45px;
+ background:radial-gradient(circle at center,#424c91,#171b3e 70%);
+}
+.hero h1{font-size:clamp(34px,8vw,58px);margin:10px 0;color:#ffe078}
+.hero p{line-height:1.6;color:#d9defe}
+.mainbtn{
+ border:0;border-radius:12px;padding:15px 25px;
+ background:#ffca50;color:#27213b;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:15px
+}
+.section{padding:25px 18px;max-width:1100px;margin:auto}
+.section h2{color:#ffe078}
+.worlds{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:15px
+}
+.world{
+ background:linear-gradient(145deg,#303968,#1d2448);
+ border:1px solid #5966a2;border-radius:17px;
+ padding:20px;box-shadow:0 7px 20px #0005
+}
+.world .emoji{font-size:35px}
+.world h3{margin:12px 0 7px}
+.world p{font-size:13px;color:#c7d0f4;line-height:1.5}
+.world button{
+ width:100%;padding:12px;border:0;border-radius:9px;
+ background:#647cf5;color:white;font-weight:bold;
+ cursor:pointer
+}
+.levels{display:none;margin-top:25px}
+.level-grid{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:9px
+}
+.level{
+ padding:13px 3px;border:1px solid #7184d8;
+ border-radius:9px;background:#29345e;color:white;
+ cursor:pointer
+}
+.level:active,.world button:active,.mainbtn:active{transform:scale(.97)}
+#message{
+ margin-top:15px;padding:15px;background:#252d55;
+ border-radius:10px;line-height:1.5
+}
+footer{text-align:center;padding:30px;color:#aeb8df;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚔ ACCOUNT QUEST</div>
+ <div class="score">🏆 MARKAH: <span id="score">0</span></div>
+</header>
+
+<section class="hero">
+ <div style="font-size:48px">🏰</div>
+ <h1>ACCOUNT QUEST</h1>
+ <p>Terokai Akademi Perakaunan.<br>
+ Kuasai ilmu. Selesaikan misi. Cipta rekod markah tertinggi!</p>
+ <button class="mainbtn" onclick="document.getElementById('dunia').scrollIntoView({behavior:'smooth'})">
+ MULA PENGEMBARAAN 🚀
+ </button>
+</section>
+
+<section class="section" id="dunia">
+ <h2>🌍 9 DUNIA AKADEMI PERAKAUNAN</h2>
+ <p>Pilih dunia untuk memulakan latihan dan cabaran anda.</p>
+ <div class="worlds" id="worlds"></div>
+ <div class="levels" id="levels">
+  <h2 id="levelTitle">Pilih Tahap</h2>
+  <p>Setiap dunia mempunyai 15 tahap cabaran.</p>
+  <div class="level-grid" id="levelGrid"></div>
+  <div id="message">Pilih tahap untuk melihat misi.</div>
+ </div>
+</section>
+
+<footer>
+ ACCOUNT QUEST · Permainan Pendidikan Prinsip Perakaunan KSSM Tingkatan 4
+</footer>
+
+<script>
+const modules=[
+ ["📚","Modul 1","Pengenalan kepada Perakaunan"],
+ ["🧾","Modul 2","Klasifikasi Akaun"],
+ ["📖","Modul 3","Persamaan Perakaunan"],
+ ["✍️","Modul 4","Dokumen Perniagaan"],
+ ["📒","Modul 5","Buku Catatan Pertama"],
+ ["📘","Modul 6","Lejar"],
+ ["🧮","Modul 7","Imbangan Duga"],
+ ["📊","Modul 8","Penyata Kewangan"],
+ ["🏦","Modul 9","Pembetulan Kesilapan"]
+];
+
+const container=document.getElementById("worlds");
+
+modules.forEach((m,i)=>{
+ const card=document.createElement("div");
+ card.className="world";
+ card.innerHTML=`
+ <div class="emoji">${m[0]}</div>
+ <h3>${m[1]}</h3>
+ <p>${m[2]}</p>
+ <button onclick="openWorld(${i})">TEROKAI DUNIA</button>`;
+ container.appendChild(card);
+});
+
+let selectedWorld=0;
+
+function openWorld(i){
+ selectedWorld=i;
+ document.getElementById("levels").style.display="block";
+ document.getElementById("levelTitle").textContent=
+ modules[i][1]+" — "+modules[i][2];
+ const grid=document.getElementById("levelGrid");
+ grid.innerHTML="";
+ for(let n=1;n<=15;n++){
+  const b=document.createElement("button");
+  b.className="level";
+  b.textContent="Tahap "+n;
+  b.onclick=()=>selectLevel(n);
+  grid.appendChild(b);
+ }
+ document.getElementById("message").textContent=
+ "Anda telah memilih "+modules[i][1]+". Pilih tahap untuk melihat misi.";
+ document.getElementById("levels").scrollIntoView({behavior:"smooth"});
+}
+
+function selectLevel(n){
+ document.getElementById("message").textContent=
+ "Misi "+modules[selectedWorld][1]+", Tahap "+n+
+ " dipilih. Kandungan soalan dan sistem permainan akan dibangunkan dalam langkah seterusnya.";
+}
+</script>
+</body>
+</html>
